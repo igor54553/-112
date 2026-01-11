@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#2d1b0f">
+    <meta name="supported-color-schemes" content="light">
+    <meta name="prefers-color-scheme" content="light">
+    <meta name="msapplication-navbutton-color" content="#2d1b0f">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-config" content="none">
+    <meta name="msapplication-TileColor" content="#2d1b0f">
+    <!-- Додаткові захисти від зміни кольорів -->
+    <meta name="forced-color-adjust" content="none">
+    <meta name="print-color-adjust" content="exact">
+    <meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://unpkg.com;">
+    <style id="critical-color-protection">
+        /* КРИТИЧНІ СТИЛІ - ЗАВАНТАЖУЮТЬСЯ ПЕРШИМИ - АБСОЛЮТНИЙ ЗАХИСТ ВІД ЗМІНИ КОЛЬОРІВ */
+        html, html *, html *::before, html *::after {
+            color-scheme: light only !important;
+            forced-color-adjust: none !important;
+            -webkit-forced-color-adjust: none !important;
+            -ms-high-contrast-adjust: none !important;
+            print-color-adjust: exact !important;
+            -webkit-print-color-adjust: exact !important;
+        }
+        
+        body, body *, body *::before, body *::after {
+            color-scheme: light only !important;
+            forced-color-adjust: none !important;
+            -webkit-forced-color-adjust: none !important;
+            -ms-high-contrast-adjust: none !important;
+        }
+        
+        /* Примусово застосовуємо темний фон навіть якщо система в світлому режимі */
+        html {
+            background-color: #1f1f1f !important;
+            color-scheme: light only !important;
+        }
+        
+        body {
+            background-color: #1f1f1f !important;
+            color: #FFF8DC !important;
+        }
+        
+        /* Захист від темного режиму системи */
+        @media (prefers-color-scheme: dark) {
+            html, html *, html *::before, html *::after,
+            body, body *, body *::before, body *::after {
+                color-scheme: light only !important;
+                forced-color-adjust: none !important;
+                -webkit-forced-color-adjust: none !important;
+                -ms-high-contrast-adjust: none !important;
+            }
+            html {
+                background-color: #1f1f1f !important;
+            }
+            body {
+                background-color: #1f1f1f !important;
+                color: #FFF8DC !important;
+            }
+        }
+        
+        /* Захист від High Contrast Mode */
+        @media (prefers-contrast: high) {
+            html, html *, html *::before, html *::after,
+            body, body *, body *::before, body *::after {
+                forced-color-adjust: none !important;
+                -webkit-forced-color-adjust: none !important;
+                -ms-high-contrast-adjust: none !important;
+            }
+        }
+    </style>
+    <script>
+        // АБСОЛЮТНИЙ ЗАХИСТ ВІД ЗМІНИ КОЛЬОРІВ - JavaScript
+        (function() {
+            'use strict';
+            
+            // Функція застосування захисту до елемента
+            function applyColorProtection(element) {
+                if (!element || !element.style) return;
+                element.style.setProperty('color-scheme', 'light only', 'important');
+                element.style.setProperty('forced-color-adjust', 'none', 'important');
+                element.style.setProperty('-webkit-forced-color-adjust', 'none', 'important');
+                element.style.setProperty('-ms-high-contrast-adjust', 'none', 'important');
+                element.style.setProperty('print-color-adjust', 'exact', 'important');
+                element.style.setProperty('-webkit-print-color-adjust', 'exact', 'important');
+            }
+            
+            // Заборона зміни кольорів через CSS
+            const style = document.createElement('style');
+            style.id = 'absolute-color-protection';
+            style.textContent = `
+                * { 
+                    color-scheme: light only !important; 
+                    forced-color-adjust: none !important; 
+                    -webkit-forced-color-adjust: none !important;
+                    -ms-high-contrast-adjust: none !important;
+                    print-color-adjust: exact !important;
+                    -webkit-print-color-adjust: exact !important;
+                }
+                html { background-color: #1f1f1f !important; }
+                body { background-color: #1f1f1f !important; color: #FFF8DC !important; }
+            `;
+            document.head.appendChild(style);
+            
+            // Застосування захисту до html та body одразу
+            applyColorProtection(document.documentElement);
+            applyColorProtection(document.body);
+            
+            // Перевірка та захист після завантаження
+            document.addEventListener('DOMContentLoaded', function() {
+                const allElements = document.querySelectorAll('*');
+                allElements.forEach(el => {
+                    applyColorProtection(el);
+                });
+            });
+            
+            // Захист від зміни під час роботи - MutationObserver
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'attributes') {
+                        mutation.addedNodes.forEach(node => {
+                            if (node.nodeType === 1) { // Element node
+                                applyColorProtection(node);
+                                const children = node.querySelectorAll('*');
+                                children.forEach(child => applyColorProtection(child));
+                            }
+                        });
+                        if (mutation.target && mutation.target.style) {
+                            applyColorProtection(mutation.target);
+                        }
+                    }
+                    if (mutation.type === 'childList') {
+                        mutation.addedNodes.forEach(node => {
+                            if (node.nodeType === 1) {
+                                applyColorProtection(node);
+                                const children = node.querySelectorAll('*');
+                                children.forEach(child => applyColorProtection(child));
+                            }
+                        });
+                    }
+                });
+            });
+            
+            observer.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['style', 'class'],
+                childList: true,
+                subtree: true
+            });
+            
+            // Додатковий захист - перевірка кожні 100мс
+            setInterval(function() {
+                const allElements = document.querySelectorAll('*');
+                allElements.forEach(el => {
+                    const computed = window.getComputedStyle(el);
+                    if (computed.getPropertyValue('color-scheme') !== 'light only') {
+                        applyColorProtection(el);
+                    }
+                });
+            }, 100);
+        })();
+    </script>
+    <title>Навчальний Центр | Професійні Курси</title>
+    <!-- Preload критичних ресурсів -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://unpkg.com">
+    
+    <!-- Стилі -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="light-brown-theme">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Навчальний<br>Центр</span>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="#about" class="sidebar__link active" data-section="about">
+                <i class="fas fa-user"></i>
+                <span>Про вас</span>
+            </a>
+            <a href="#company" class="sidebar__link" data-section="company">
+                <i class="fas fa-building"></i>
+                <span>Про компанію</span>
+            </a>
+            <a href="#benefits" class="sidebar__link" data-section="benefits">
+                <i class="fas fa-gift"></i>
+                <span>Що отримаєте</span>
+            </a>
+            <a href="#courses" class="sidebar__link" data-section="courses">
+                <i class="fas fa-book"></i>
+                <span>Курси</span>
+            </a>
+            <a href="#specialists" class="sidebar__link" data-section="specialists">
+                <i class="fas fa-users"></i>
+                <span>Спеціалісти</span>
+            </a>
+            <a href="#testimonials" class="sidebar__link" data-section="testimonials">
+                <i class="fas fa-quote-left"></i>
+                <span>Відгуки</span>
+            </a>
+            <a href="#booking" class="sidebar__link" data-section="booking">
+                <i class="fas fa-envelope"></i>
+                <span>Контакти</span>
+            </a>
+        </nav>
+        <div class="sidebar__footer">
+            <div class="sidebar__social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+            </div>
+            <p class="sidebar__copyright">© 2025 Навчальний Центр</p>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header" id="mobile-header">
+        <div class="mobile-header__content">
+            <div class="mobile-header__logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Навчальний Центр</span>
+            </div>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="mobile-menu__close" id="mobile-menu-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <nav class="mobile-menu__nav">
+            <a href="#about" class="mobile-menu__link">Про вас</a>
+            <a href="#company" class="mobile-menu__link">Про компанію</a>
+            <a href="#benefits" class="mobile-menu__link">Що отримаєте</a>
+            <a href="#courses" class="mobile-menu__link">Курси</a>
+            <a href="#specialists" class="mobile-menu__link">Спеціалісти</a>
+            <a href="#testimonials" class="mobile-menu__link">Відгуки</a>
+            <a href="#booking" class="mobile-menu__link">Контакти</a>
+        </nav>
+        <div class="mobile-menu__contact">
+            <a href="tel:+380123456789">+38 (012) 345-67-89</a>
+            <a href="mailto:info@example.ua">info@example.ua</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- 1. Hero Section - Про вас -->
+        <section class="hero section" id="about">
+            <div class="hero__background">
+                <div class="hero__dark-gradient"></div>
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Курс нігтів" class="hero__image">
+                <div class="hero__overlay"></div>
+                <div class="hero__particles">
+                    <div class="particle particle--1"></div>
+                    <div class="particle particle--2"></div>
+                    <div class="particle particle--3"></div>
+                    <div class="particle particle--4"></div>
+                    <div class="particle particle--5"></div>
+                    <div class="particle particle--6"></div>
+                    <div class="particle particle--7"></div>
+                    <div class="particle particle--8"></div>
+                    <div class="particle particle--9"></div>
+                    <div class="particle particle--10"></div>
+                </div>
+                <div class="hero__glow-orb hero__glow-orb--1"></div>
+                <div class="hero__glow-orb hero__glow-orb--2"></div>
+                <div class="hero__glow-orb hero__glow-orb--3"></div>
+            </div>
+            
+            <!-- Верхня інформаційна панель -->
+            <div class="hero__info-bar">
+                <div class="hero__info-item">
+                    <span class="hero__info-date">3 АПРЕЛЯ</span>
+                    <span class="hero__info-label">старт курсу</span>
+                </div>
+                <div class="hero__info-counter">
+                    <span>3 із 6</span>
+                </div>
+                <div class="hero__info-item hero__info-item--right">
+                    <span class="hero__info-date hero__info-date-badge">Старт: 21.12.2025</span>
+                </div>
+            </div>
+
+            <!-- Декоративні листки/пелюстки -->
+            <div class="hero__leaves">
+                <div class="hero__leaf hero__leaf--1"></div>
+                <div class="hero__leaf hero__leaf--2"></div>
+                <div class="hero__leaf hero__leaf--3"></div>
+                <div class="hero__leaf hero__leaf--4"></div>
+                <div class="hero__leaf hero__leaf--5"></div>
+                <div class="hero__leaf hero__leaf--6"></div>
+                <div class="hero__leaf hero__leaf--7"></div>
+                <div class="hero__leaf hero__leaf--8"></div>
+            </div>
+
+            <div class="container">
+                <div class="hero__content-wrapper">
+                    <!-- Заголовок зверху -->
+                    <div class="hero__portrait-section" data-aos="fade-right" data-aos-duration="1500">
+                        <div class="hero__name">
+                            <span class="hero__name-text">КАТЯ МОРОЗ</span>
+                            <div class="hero__name-glow"></div>
+                        </div>
+                        <div class="hero__portrait hero__portrait-desktop">
+                            <div class="hero__portrait-frame"></div>
+                            <div class="hero__portrait-glow"></div>
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Портрет" class="hero__portrait-img" loading="lazy" decoding="async">
+                            <div class="hero__portrait-shine"></div>
+                        </div>
+                    </div>
+
+                    <!-- Контент праворуч (для ПК) -->
+                    <div class="hero__content-right">
+                        <!-- Великий текст позаду -->
+                        <div class="hero__large-text" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="200">
+                            <span class="hero__large-text-top">
+                                <span class="hero__large-text-inner">ПРОДЮСЕР</span>
+                                <div class="hero__large-text-shimmer"></div>
+                            </span>
+                            <span class="hero__large-text-bottom">
+                                <span class="hero__large-text-inner">ОНЛАЙН</span>
+                                <div class="hero__large-text-shimmer"></div>
+                            </span>
+                        </div>
+
+                        <!-- Описовий блок -->
+                        <div class="hero__description-box" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
+                            <div class="hero__description-box-glow"></div>
+                            <p class="hero__description-text">
+                                Стань визнаним експертом у своїй галузі, завоюй довіру клієнтів та отримуй цікаві проекти
+                            </p>
+                        </div>
+
+                        <!-- Кнопка CTA -->
+                        <div class="hero__cta" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="600">
+                            <a href="#courses" class="btn btn-hero-cta">
+                                <span class="btn-hero-cta__text">УЧАСТВУВАТИ В КУРСІ</span>
+                                <div class="btn-hero-cta__ripple"></div>
+                                <div class="btn-hero-cta__sparkles">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Мобільна версія - структура як на таплинку (фото по центру) -->
+                    <div class="hero__mobile-wrapper">
+                        <!-- Цікавий фон з градієнтами -->
+                        <div class="hero__mobile-bg">
+                            <div class="hero__mobile-bg-gradient"></div>
+                            <div class="hero__mobile-bg-pattern"></div>
+                        </div>
+                        
+                        <!-- Надпис зверху -->
+                        <div class="hero__mobile-top-title">
+                            <h1 class="hero__mobile-title-text">КУРСИ<br><span class="hero__mobile-title-accent">МАНІКЮРУ</span></h1>
+                        </div>
+                        
+                        <!-- Центральне фото - вирізана людина без рамок -->
+                        <div class="hero__mobile-portrait-center">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Спеціаліст" class="hero__mobile-portrait-img" loading="lazy" decoding="async">
+                        </div>
+                        
+                        <!-- Контент навколо фото -->
+                        <div class="hero__mobile-content-around">
+                            <!-- Що навчишся -->
+                            <div class="hero__mobile-learn-section">
+                                <h2 class="hero__mobile-learn-title">НА КУРСІ ВИ НАВЧИТЕСЬ:</h2>
+                                <ul class="hero__mobile-learn-list">
+                                    <li><i class="fas fa-check-circle"></i> Швидко та легко створювати контент для безкоштовного залучення цільової аудиторії</li>
+                                    <li><i class="fas fa-check-circle"></i> Створювати професійні матеріали, які приносять не лише перегляди, але й продажі</li>
+                                    <li><i class="fas fa-check-circle"></i> Побудувати особистий бренд, який приваблює свідому аудиторію</li>
+                                    <li><i class="fas fa-check-circle"></i> Навчитися професійній роботі та дізнатися всі основи налаштування обладнання</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Розклад курсу -->
+                            <div class="hero__mobile-schedule">
+                                <div class="hero__mobile-schedule-item">
+                                    <span class="hero__mobile-schedule-date">3 АПРЕЛЯ</span>
+                                    <span class="hero__mobile-schedule-label">старт навчання</span>
+                                </div>
+                                <div class="hero__mobile-schedule-item">
+                                    <span class="hero__mobile-schedule-date">3 ТИЖНІ</span>
+                                    <span class="hero__mobile-schedule-label">тривалість</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Опис курсу -->
+                            <p class="hero__mobile-course-description">
+                                Навчіться залучати аудиторію через професійні курси та робити високі продажі через освітні програми для себе або клієнтів
+                            </p>
+                            
+                            <!-- Кнопка вибору тарифу -->
+                            <div class="hero__mobile-cta">
+                                <a href="#courses" class="btn btn-hero-cta btn-hero-cta-mobile">
+                                    <span class="btn-hero-cta__text">ОБРАТИ ТАРИФ</span>
+                                    <div class="btn-hero-cta__ripple"></div>
+                                </a>
+                            </div>
+                            
+                            <!-- Для кого курс -->
+                            <div class="hero__mobile-target-section">
+                                <h3 class="hero__mobile-target-title">ЦЕЙ КУРС ПІДХОДИТЬ</h3>
+                                <div class="hero__mobile-target-grid">
+                                    <div class="hero__mobile-target-card">
+                                        <div class="hero__mobile-target-icon">📱</div>
+                                        <h4 class="hero__mobile-target-card-title">БЛОГЕРАМ ТА ЕКСПЕРТАМ</h4>
+                                        <p class="hero__mobile-target-card-text">Мрієте знайти нові способи залучення аудиторії</p>
+                                    </div>
+                                    <div class="hero__mobile-target-card">
+                                        <div class="hero__mobile-target-icon">👓</div>
+                                        <h4 class="hero__mobile-target-card-title">СТУДЕНТАМ</h4>
+                                        <p class="hero__mobile-target-card-text">Бажаєте вийти на хороший дохід і не залежати від батьків</p>
+                                    </div>
+                                    <div class="hero__mobile-target-card">
+                                        <div class="hero__mobile-target-icon">💻</div>
+                                        <h4 class="hero__mobile-target-card-title">ПОЧАТКІВЦЯМ</h4>
+                                        <p class="hero__mobile-target-card-text">Хочете освоїти нову професію з нуля</p>
+                                    </div>
+                                    <div class="hero__mobile-target-card">
+                                        <div class="hero__mobile-target-icon">☕</div>
+                                        <h4 class="hero__mobile-target-card-title">ПРАЦІВНИКАМ</h4>
+                                        <p class="hero__mobile-target-card-text">Шукаєте можливість змінити кар'єру</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Тарифи -->
+                            <div class="hero__mobile-tariffs-section">
+                                <h2 class="hero__mobile-tariffs-title">ТАРИФИ</h2>
+                                
+                                <!-- Тариф 1 -->
+                                <div class="hero__mobile-tariff-card">
+                                    <div class="hero__mobile-tariff-icon">❤️</div>
+                                    <h3 class="hero__mobile-tariff-name">БАЗОВИЙ</h3>
+                                    <ul class="hero__mobile-tariff-list">
+                                        <li>1. Стан та проявленість</li>
+                                        <li>2. Наш ідеальний клієнт - аналіз ЦА</li>
+                                        <li>3. Фундамент особистого бренду</li>
+                                        <li>4. Стратегія по захопленню ринку</li>
+                                        <li>5. Продажі через контент</li>
+                                        <li>6. Алгоритми та види матеріалів</li>
+                                        <li>7. Створення та оформлення</li>
+                                    </ul>
+                                    <div class="hero__mobile-tariff-price">
+                                        <span class="hero__mobile-tariff-price-old">34.000</span>
+                                        <span class="hero__mobile-tariff-price-new">24.600</span>
+                                    </div>
+                                    <div class="hero__mobile-tariff-buttons">
+                                        <button onclick="openPaymentModal('basic', 'Базовий курс', 3500, 'https://secure.wayforpay.com/button/b58de65b60395')" class="btn btn-tariff-primary">ОПЛАТИТИ ТАРИФ</button>
+                                        <a href="#booking" class="btn btn-tariff-secondary">ОФОРМИТИ РОЗСТРОЧКУ</a>
+                                    </div>
+                                </div>
+                                
+                                <!-- Тариф 2 -->
+                                <div class="hero__mobile-tariff-card">
+                                    <div class="hero__mobile-tariff-icon">💰</div>
+                                    <h3 class="hero__mobile-tariff-name">ПРЕМІУМ</h3>
+                                    <ul class="hero__mobile-tariff-list">
+                                        <li>1. Всі основні модулі програми</li>
+                                        <li>2. Зворотний зв'язок від наставників</li>
+                                        <li>3. Закритий загальний чат</li>
+                                        <li>4. Перевірка домашніх завдань</li>
+                                        <li>5. Офлайн випускний в Києві</li>
+                                        <li>6. Доступ до матеріалів на 1 місяць</li>
+                                    </ul>
+                                    <div class="hero__mobile-tariff-price">
+                                        <span class="hero__mobile-tariff-price-old">100.000</span>
+                                        <span class="hero__mobile-tariff-price-new">80.000</span>
+                                    </div>
+                                    <div class="hero__mobile-tariff-buttons">
+                                        <button onclick="openPaymentModal('premium', 'Преміум курс', 8500, 'https://secure.wayforpay.com/button/bfa934ae8c60a')" class="btn btn-tariff-primary">ОПЛАТИТИ ТАРИФ</button>
+                                        <a href="#booking" class="btn btn-tariff-secondary">ОФОРМИТИ РОЗСТРОЧКУ</a>
+                                    </div>
+                                </div>
+                                
+                                <!-- Контакти -->
+                                <div class="hero__mobile-contact-section">
+                                    <h3 class="hero__mobile-contact-title">ЗВ'ЯЗАТИСЯ З ВІДДІЛОМ ЗАБОТИ</h3>
+                                    <a href="#booking" class="btn btn-contact">ЗВ'ЯЗАТИСЯ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero__scroll-indicator">
+                <div class="hero__scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- 2. Company Section - Про компанію -->
+        <section class="company section section-dark" id="company">
+            <div class="container">
+                <div class="section__header" data-aos="fade-up">
+                    <span class="section__label">Про компанію</span>
+                    <h2 class="section__title">
+                        Наша місія<br>
+                        <span class="accent-text">та цінності</span>
+                    </h2>
+                </div>
+                <div class="company__content">
+                    <div class="company__text" data-aos="fade-right">
+                        <p class="company__description">
+                            Наша компанія - це простір, де поєднуються найкращі практики навчання, інноваційні методики та 
+                            індивідуальний підхід до кожного учня. Ми працюємо над тим, щоб кожен наш студент отримав максимум 
+                            знань та навичок для успішного старту в новій професії.
+                        </p>
+                        <p class="company__description">
+                            Ми постійно розвиваємося, впроваджуємо нові технології та методики навчання, щоб залишатися на передовій 
+                            освітнього процесу та забезпечувати найвищу якість наших програм.
+                        </p>
+                        <div class="company__gift">
+                            <div class="gift-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="gift-content">
+                                <h4>Подарунок для всіх учнів!</h4>
+                                <p>Кожен студент отримує ексклюзивний набір матеріалів та доступ до закритої спільноти для підтримки та обміну досвідом.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="company__video-wrapper" data-aos="fade-left">
+                        <div class="company__video">
+                            <div class="video-placeholder">
+                                <i class="fas fa-play-circle"></i>
+                                <p>Відео про компанію</p>
+                                <span>Натисніть для перегляду</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Benefits Section - Що отримає користувач -->
+        <section class="benefits section" id="benefits">
+            <div class="container">
+                <div class="section__header" data-aos="fade-up">
+                    <span class="section__label">Що отримаєте</span>
+                    <h2 class="section__title">
+                        Ваші результати<br>
+                        <span class="accent-text">на курсах</span>
+                    </h2>
+                </div>
+                
+                <!-- 6 Експертів -->
+                <div class="benefits__specialists">
+                    <div class="benefit-specialist__card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="benefit-specialist__image">
+                            <div class="benefit-specialist__photo">
+                                <div class="benefit-specialist__photo-placeholder">
+                                    <i class="fas fa-user-tie"></i>
+                                    <p>Експерт 1</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-specialist__content">
+                            <h3>Експерт 1</h3>
+                            <p class="benefit-specialist__position">Спеціаліст з розвитку</p>
+                            <div class="benefit-specialist__work">
+                                <h4>Що робили:</h4>
+                                <p>Працювали над розвитком навичок та компетенцій у різних сферах, допомагаючи людям досягати своїх цілей.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-specialist__card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="benefit-specialist__image">
+                            <div class="benefit-specialist__photo">
+                                <div class="benefit-specialist__photo-placeholder">
+                                    <i class="fas fa-user-tie"></i>
+                                    <p>Експерт 2</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-specialist__content">
+                            <h3>Експерт 2</h3>
+                            <p class="benefit-specialist__position">Ментор та тренер</p>
+                            <div class="benefit-specialist__work">
+                                <h4>Що робили:</h4>
+                                <p>Проводили індивідуальні та групові тренінги, навчали нових методик та підходів до роботи.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-specialist__card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="benefit-specialist__image">
+                            <div class="benefit-specialist__photo">
+                                <div class="benefit-specialist__photo-placeholder">
+                                    <i class="fas fa-user-tie"></i>
+                                    <p>Експерт 3</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-specialist__content">
+                            <h3>Експерт 3</h3>
+                            <p class="benefit-specialist__position">Консультант</p>
+                            <div class="benefit-specialist__work">
+                                <h4>Що робили:</h4>
+                                <p>Надавали консультації та допомагали у вирішенні складних питань, розробляли стратегії розвитку.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-specialist__card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="benefit-specialist__image">
+                            <div class="benefit-specialist__photo">
+                                <div class="benefit-specialist__photo-placeholder">
+                                    <i class="fas fa-user-tie"></i>
+                                    <p>Експерт 4</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-specialist__content">
+                            <h3>Експерт 4</h3>
+                            <p class="benefit-specialist__position">Інструктор</p>
+                            <div class="benefit-specialist__work">
+                                <h4>Що робили:</h4>
+                                <p>Проводили практичні заняття та майстер-класи, передавали досвід та знання студентам.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-specialist__card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="benefit-specialist__image">
+                            <div class="benefit-specialist__photo">
+                                <div class="benefit-specialist__photo-placeholder">
+                                    <i class="fas fa-user-tie"></i>
+                                    <p>Експерт 5</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-specialist__content">
+                            <h3>Експерт 5</h3>
+                            <p class="benefit-specialist__position">Коуч</p>
+                            <div class="benefit-specialist__work">
+                                <h4>Що робили:</h4>
+                                <p>Допомагали у постановці цілей та їх досягненні, мотивували та підтримували на шляху до успіху.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-specialist__card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="benefit-specialist__image">
+                            <div class="benefit-specialist__photo">
+                                <div class="benefit-specialist__photo-placeholder">
+                                    <i class="fas fa-user-tie"></i>
+                                    <p>Експерт 6</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="benefit-specialist__content">
+                            <h3>Експерт 6</h3>
+                            <p class="benefit-specialist__position">Фахівець</p>
+                            <div class="benefit-specialist__work">
+                                <h4>Що робили:</h4>
+                                <p>Створювали навчальні програми та матеріали, забезпечували якісну підготовку студентів.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Опис що отримаєте на курсах -->
+                <div class="benefits__content" data-aos="fade-up">
+                    <div class="benefits__header">
+                        <h3>Що ви отримаєте на наших курсах:</h3>
+                        <p>Комплексна програма навчання, яка охоплює всі необхідні аспекти</p>
+                    </div>
+                    <div class="benefits__grid">
+                        <div class="benefit__item">
+                            <div class="benefit__icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="benefit__text">
+                                <h4>Повний комплект матеріалів</h4>
+                                <p>Всі необхідні навчальні матеріали, конспекти та додаткові ресурси для ефективного навчання.</p>
+                            </div>
+                        </div>
+                        <div class="benefit__item">
+                            <div class="benefit__icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="benefit__text">
+                                <h4>Практичні заняття</h4>
+                                <p>Реальні кейси та практичні завдання, які допоможуть закріпити знання та набути досвіду.</p>
+                            </div>
+                        </div>
+                        <div class="benefit__item">
+                            <div class="benefit__icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div class="benefit__text">
+                                <h4>Сертифікат про проходження</h4>
+                                <p>Офіційний документ, який підтверджує ваші знання та навички після завершення курсу.</p>
+                            </div>
+                        </div>
+                        <div class="benefit__item">
+                            <div class="benefit__icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="benefit__text">
+                                <h4>Підтримка після курсу</h4>
+                                <p>Доступ до закритої спільноти та можливість отримувати консультації від викладачів.</p>
+                            </div>
+                        </div>
+                        <div class="benefit__item">
+                            <div class="benefit__icon">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <div class="benefit__text">
+                                <h4>Онлайн доступ</h4>
+                                <p>Записи всіх занять та можливість переглядати матеріали в зручний для вас час.</p>
+                            </div>
+                        </div>
+                        <div class="benefit__item">
+                            <div class="benefit__icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="benefit__text">
+                                <h4>Кар'єрна підтримка</h4>
+                                <p>Допомога у складанні резюме, підготовці до співбесід та пошуку роботи.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.5. Course Description Section - Опис курсів -->
+        <section class="course-description section section-dark" id="course-description">
+            <div class="container">
+                <div class="section__header" data-aos="fade-up">
+                    <span class="section__label">Навчальні програми</span>
+                    <h2 class="section__title">
+                        Два курси для<br>
+                        <span class="accent-text">вашого успіху</span>
+                    </h2>
+                </div>
+                <div class="course-description__grid">
+                    <div class="course-description__card" data-aos="fade-right" data-aos-delay="0">
+                        <div class="course-description__icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Базовий курс</h3>
+                        <p class="course-description__text">
+                            Ідеальний варіант для тих, хто тільки починає свій шлях у новій професії. 
+                            Цей курс дасть вам всі необхідні базові знання та навички для успішного старту. 
+                            Ви отримаєте структуровану програму навчання, яка допоможе швидко освоїти 
+                            основи та почати працювати вже після завершення курсу.
+                        </p>
+                        <div class="course-description__highlights">
+                            <span class="highlight-item"><i class="fas fa-clock"></i> 20 годин</span>
+                            <span class="highlight-item"><i class="fas fa-certificate"></i> Сертифікат</span>
+                            <span class="highlight-item"><i class="fas fa-video"></i> Записи</span>
+                        </div>
+                    </div>
+                    <div class="course-description__card course-description__card-featured" data-aos="fade-left" data-aos-delay="100">
+                        <div class="course-description__badge">VIP</div>
+                        <div class="course-description__icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>Преміум курс</h3>
+                        <p class="course-description__text">
+                            Максимально повна програма з індивідуальним підходом до кожного студента. 
+                            Цей курс включає не тільки поглиблене навчання, але й практичну підтримку, 
+                            індивідуальні консультації та кар'єрну допомогу. Ідеальний вибір для тих, 
+                            хто хоче досягти найкращих результатів та отримати максимальну підтримку 
+                            на шляху до успіху.
+                        </p>
+                        <div class="course-description__highlights">
+                            <span class="highlight-item"><i class="fas fa-clock"></i> 40 годин</span>
+                            <span class="highlight-item"><i class="fas fa-user-tie"></i> Індивідуально</span>
+                            <span class="highlight-item"><i class="fas fa-briefcase"></i> Кар'єра</span>
+                            <span class="highlight-item"><i class="fas fa-users"></i> Спільнота</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Courses Section - Блок курсів -->
+        <section class="courses section section-dark" id="courses">
+            <div class="container">
+                <div class="section__header" data-aos="fade-up">
+                    <span class="section__label">Наші курси</span>
+                    <h2 class="section__title">
+                        Оберіть свій<br>
+                        <span class="accent-text">навчальний план</span>
+                    </h2>
+                </div>
+                <div class="courses__grid courses__grid-two">
+                    <!-- Дешевший курс -->
+                    <div class="course__card" data-aos="zoom-in" data-aos-delay="0">
+                        <div class="course__icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Базовий курс</h3>
+                        <p class="course__description">
+                            Ідеальний варіант для початківців. Отримаєте всі необхідні базові знання та навички для старту в новій професії.
+                        </p>
+                        <ul class="course__features">
+                            <li><i class="fas fa-check"></i> 20 годин навчання</li>
+                            <li><i class="fas fa-check"></i> Базові матеріали</li>
+                            <li><i class="fas fa-check"></i> Сертифікат про проходження</li>
+                            <li><i class="fas fa-check"></i> Доступ до записів</li>
+                        </ul>
+                        <div class="course__price">
+                            <span class="price-old">5000 грн</span>
+                            <span class="price-new">3500 грн</span>
+                        </div>
+                        <div class="course__payment">
+                            <p class="payment-info">Можлива оплата частинами</p>
+                        </div>
+                        <button class="btn btn-gold btn-full" onclick="openPaymentModal('basic', 'Базовий курс', 3500, 'https://secure.wayforpay.com/button/b58de65b60395')">Обрати курс</button>
+                    </div>
+
+                    <!-- Дорожчий курс -->
+                    <div class="course__card course__card-featured" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="course__badge featured">VIP</div>
+                        <div class="course__icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>Преміум курс</h3>
+                        <p class="course__description">
+                            Максимальна програма з індивідуальним підходом. Отримаєте повний комплект знань, підтримку та кар'єрну допомогу.
+                        </p>
+                        <ul class="course__features">
+                            <li><i class="fas fa-check"></i> 40 годин навчання</li>
+                            <li><i class="fas fa-check"></i> Повний комплект матеріалів</li>
+                            <li><i class="fas fa-check"></i> Індивідуальні консультації</li>
+                            <li><i class="fas fa-check"></i> Практичні завдання</li>
+                            <li><i class="fas fa-check"></i> Кар'єрна підтримка</li>
+                            <li><i class="fas fa-check"></i> Доступ до спільноти</li>
+                            <li><i class="fas fa-check"></i> Преміум сертифікат</li>
+                        </ul>
+                        <div class="course__price">
+                            <span class="price-old">12000 грн</span>
+                            <span class="price-new">8500 грн</span>
+                        </div>
+                        <div class="course__payment">
+                            <p class="payment-info">Можлива оплата частинами + бонусні матеріали</p>
+                        </div>
+                        <button class="btn btn-gold btn-full" onclick="openPaymentModal('premium', 'Преміум курс', 8500, 'https://secure.wayforpay.com/button/bfa934ae8c60a')">Обрати курс</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Specialists Section - Наші спеціалісти -->
+        <section class="specialists section" id="specialists">
+            <div class="container">
+                <div class="section__header" data-aos="fade-up">
+                    <span class="section__label">Наша команда</span>
+                    <h2 class="section__title">
+                        Наші спеціалісти<br>
+                        <span class="accent-text">та експерти</span>
+                    </h2>
+                </div>
+                <div class="specialists__grid">
+                    <div class="specialist__card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="specialist__image">
+                            <div class="specialist__photo">
+                                <div class="specialist__photo-placeholder">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="specialist__content">
+                            <h3>Спеціаліст 1</h3>
+                            <p class="specialist__position">Головний викладач</p>
+                            <p class="specialist__bio">
+                                Досвідчений фахівець з багаторічним стажем роботи. Спеціалізується на розробці навчальних програм та методик навчання.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="specialist__card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="specialist__image">
+                            <div class="specialist__photo">
+                                <div class="specialist__photo-placeholder">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="specialist__content">
+                            <h3>Спеціаліст 2</h3>
+                            <p class="specialist__position">Ментор</p>
+                            <p class="specialist__bio">
+                                Експерт у своїй галузі з успішним досвідом навчання сотень студентів. Допомагає досягати цілей через практичні знання.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="specialist__card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="specialist__image">
+                            <div class="specialist__photo">
+                                <div class="specialist__photo-placeholder">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="specialist__content">
+                            <h3>Спеціаліст 3</h3>
+                            <p class="specialist__position">Інструктор</p>
+                            <p class="specialist__bio">
+                                Професіонал з практичним досвідом роботи. Проводить практичні заняття та допомагає застосовувати знання на практиці.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="specialist__card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="specialist__image">
+                            <div class="specialist__photo">
+                                <div class="specialist__photo-placeholder">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="specialist__content">
+                            <h3>Спеціаліст 4</h3>
+                            <p class="specialist__position">Коуч</p>
+                            <p class="specialist__bio">
+                                Спеціалізується на розвитку особистих навичок та кар'єрному росту. Допомагає студентам знаходити свій шлях.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="specialist__card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="specialist__image">
+                            <div class="specialist__photo">
+                                <div class="specialist__photo-placeholder">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="specialist__content">
+                            <h3>Спеціаліст 5</h3>
+                            <p class="specialist__position">Консультант</p>
+                            <p class="specialist__bio">
+                                Експерт з багаторічним досвідом консультування. Допомагає вирішувати складні питання та знаходити оптимальні рішення.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="specialist__card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="specialist__image">
+                            <div class="specialist__photo">
+                                <div class="specialist__photo-placeholder">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="specialist__content">
+                            <h3>Спеціаліст 6</h3>
+                            <p class="specialist__position">Фахівець</p>
+                            <p class="specialist__bio">
+                                Професіонал з глибокими знаннями у своїй сфері. Створює навчальні матеріали та забезпечує якісну підготовку.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Testimonials Section - Блок відгуків (10 відгуків у каруселі) -->
+        <section class="testimonials section section-dark" id="testimonials">
+            <div class="container">
+                <div class="section__header" data-aos="fade-up">
+                    <span class="section__label">Відгуки наших студентів</span>
+                    <h2 class="section__title">
+                        Що кажуть<br>
+                        <span class="accent-text">про нас</span>
+                    </h2>
+                </div>
+                <div class="testimonials__carousel-wrapper">
+                    <div class="testimonials__carousel" id="testimonials-carousel">
+                        <div class="testimonial__card active">
+                            <div class="testimonial__stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial__text">
+                                "Чудовий курс! Отримав всі необхідні знання та навички. Викладачі дуже професійні та уважні до кожного студента. Рекомендую!"
+                            </p>
+                            <div class="testimonial__author">
+                                <div class="testimonial__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="testimonial__info">
+                                    <h4>Олександр Мельник</h4>
+                                    <span>Випускник курсу</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial__card">
+                            <div class="testimonial__stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial__text">
+                                "Найкращий навчальний центр! Матеріали структуровані та зрозумілі, практичні завдання допомогли закріпити знання. Дякую!"
+                            </p>
+                            <div class="testimonial__author">
+                                <div class="testimonial__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="testimonial__info">
+                                    <h4>Анастасія Коваленко</h4>
+                                    <span>Випускниця курсу</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial__card">
+                            <div class="testimonial__stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial__text">
+                                "Дуже задоволена курсом! Отримала не тільки знання, але й підтримку від команди. Тепер працюю в новій сфері. Дякую!"
+                            </p>
+                            <div class="testimonial__author">
+                                <div class="testimonial__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="testimonial__info">
+                                    <h4>Дмитро Шевченко</h4>
+                                    <span>Випускник курсу</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial__card">
+                            <div class="testimonial__stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial__text">
+                                "Професійний підхід до навчання. Всі матеріали актуальні та практичні. Особливо сподобалася підтримка після курсу."
+                            </p>
+                            <div class="testimonial__author">
+                                <div class="testimonial__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="testimonial__info">
+                                    <h4>Марія Петренко</h4>
+                                    <span>Випускниця курсу</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial__card">
+                            <div class="testimonial__stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial__text">
+                                "Відмінний курс для початківців! Все пояснено доступно, багато практики. Рекомендую всім, хто хоче змінити професію."
+                            </p>
+                            <div class="testimonial__author">
+                                <div class="testimonial__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="testimonial__info">
+                                    <h4>Олена Савченко</h4>
+                                    <span>Випускниця курсу</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial__card">
+                            <div class="testimonial__stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial__text">
+                                "Найкраща інвестиція в себе! Курс дав мені всі необхідні інструменти для старту. Тепер працюю в мрійовій компанії."
+                            </p>
+                            <div class="testimonial__author">
+                                <div class="testimonial__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="testimonial__info">
+                                    <h4>Андрій Коваль</h4>
+                                    <span>Випускник курсу</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial__card">
+                            <div class="testimonial__stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial__text">
+                                "Дуже якісний курс! Викладачі досвідчені, матеріали структуровані. Отримав сертифікат та нову роботу. Дякую!"
+                            </p>
+                            <div class="testimonial__author">
+                                <div class="testimonial__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="testimonial__info">
+                                    <h4>Ірина Мельник</h4>
+                                    <span>Випускниця курсу</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial__card">
+                            <div class="testimonial__stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial__text">
+                                "Чудова атмосфера навчання! Команда завжди готова допомогти. Курс перевершив всі мої очікування. Рекомендую!"
+                            </p>
+                            <div class="testimonial__author">
+                                <div class="testimonial__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="testimonial__info">
+                                    <h4>Володимир Шевченко</h4>
+                                    <span>Випускник курсу</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial__card">
+                            <div class="testimonial__stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial__text">
+                                "Професійний підхід та якісні матеріали. Отримала всі необхідні знання для роботи. Особливо сподобалася практична частина."
+                            </p>
+                            <div class="testimonial__author">
+                                <div class="testimonial__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="testimonial__info">
+                                    <h4>Тетяна Коваленко</h4>
+                                    <span>Випускниця курсу</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="testimonial__card">
+                            <div class="testimonial__stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial__text">
+                                "Найкращий навчальний досвід! Курс допоміг мені змінити кар'єру та знайти роботу мрії. Дякую всій команді за підтримку!"
+                            </p>
+                            <div class="testimonial__author">
+                                <div class="testimonial__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="testimonial__info">
+                                    <h4>Сергій Петренко</h4>
+                                    <span>Випускник курсу</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonials__navigation">
+                        <button class="testimonial__nav testimonial__nav-prev">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="testimonials__dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <button class="testimonial__nav testimonial__nav-next">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Booking Section - Форма запису (проста форма з контактами) -->
+        <section class="booking section" id="booking">
+            <div class="container">
+                <div class="booking__wrapper">
+                    <div class="booking__content" data-aos="fade-right">
+                        <span class="section__label">Зв'яжіться з нами</span>
+                        <h2 class="section__title">
+                            Маєте питання?<br>
+                            <span class="accent-text">Напишіть нам</span>
+                        </h2>
+                        <p class="booking__description">
+                            Якщо у вас є питання щодо наших курсів або ви хочете дізнатися більше інформації, 
+                            заповніть форму нижче або зв'яжіться з нами безпосередньо.
+                        </p>
+                        <div class="booking__contact">
+                            <div class="booking__contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <span>Телефонуйте</span>
+                                    <a href="tel:+380123456789">+38 (012) 345-67-89</a>
+                                </div>
+                            </div>
+                            <div class="booking__contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <span>Напишіть нам</span>
+                                    <a href="mailto:info@example.ua">info@example.ua</a>
+                                </div>
+                            </div>
+                            <div class="booking__contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <span>Відвідайте нас</span>
+                                    <p>м. Київ, вул. Прикладна, 1<br>Пн-Пт: 9:00-18:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="booking__form-wrapper" data-aos="fade-left">
+                        <form class="booking__form" id="booking-form">
+                            <div class="form-group">
+                                <input type="text" name="name" placeholder="Ваше ім'я" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" name="phone" placeholder="Телефон" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" name="email" placeholder="Email">
+                            </div>
+                            <div class="form-group">
+                                <textarea name="message" placeholder="Ваше повідомлення або питання" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-gold btn-full">
+                                <span>Надіслати повідомлення</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                            <p class="form-privacy">
+                                Натискаючи кнопку, ви погоджуєтесь з <a href="#">політикою конфіденційності</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer__top">
+                    <div class="footer__brand">
+                        <div class="footer__logo">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Навчальний Центр</span>
+                        </div>
+                        <p>Якісна освіта для вашого успіху</p>
+                        <div class="footer__social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer__links">
+                        <div class="footer__col">
+                            <h4>Курси</h4>
+                            <ul>
+                                <li><a href="#courses">Базовий курс</a></li>
+                                <li><a href="#courses">Преміум курс</a></li>
+                                <li><a href="#benefits">Що отримаєте</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__col">
+                            <h4>Інформація</h4>
+                            <ul>
+                                <li><a href="#about">Про нас</a></li>
+                                <li><a href="#company">Про компанію</a></li>
+                                <li><a href="#specialists">Спеціалісти</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__col">
+                            <h4>Контакти</h4>
+                            <ul>
+                                <li><a href="tel:+380123456789">+38 (012) 345-67-89</a></li>
+                                <li><a href="mailto:info@example.ua">info@example.ua</a></li>
+                                <li>м. Київ, вул. Прикладна, 1</li>
+                                <li>Пн-Пт: 9:00-18:00</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer__bottom">
+                    <p>© 2025 Навчальний Центр. Всі права захищені.</p>
+                    <div class="footer__legal">
+                        <a href="privacy-policy.html">Політика конфіденційності</a>
+                        <a href="terms-of-service.html">Умови використання</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-modal__overlay" onclick="closePaymentModal()"></div>
+        <div class="payment-modal__content">
+            <button class="payment-modal__close" onclick="closePaymentModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="payment-modal__header">
+                <div class="payment-modal__icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3 class="payment-modal__title">Оформлення оплати</h3>
+                <p class="payment-modal__subtitle" id="courseTitle">Базовий курс</p>
+            </div>
+            <form class="payment-modal__form" id="paymentForm" onsubmit="handlePaymentSubmit(event)">
+                <div class="form-group">
+                    <label for="email">Ваш email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required 
+                        placeholder="example@email.com"
+                        class="form-input"
+                    >
+                    <small class="form-hint">На цю адресу буде надіслано посилання на курс</small>
+                </div>
+                <div class="payment-modal__price">
+                    <span class="price-label">До сплати:</span>
+                    <span class="price-value" id="coursePrice">3500 грн</span>
+                </div>
+                <button type="submit" class="btn btn-gold btn-full payment-modal__btn">
+                    <i class="fas fa-credit-card"></i>
+                    Перейти до оплати
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-modal__overlay" onclick="closeSuccessModal()"></div>
+        <div class="success-modal__content">
+            <div class="success-modal__icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="success-modal__title">Оплата успішна!</h3>
+            <p class="success-modal__text">Посилання на курс надіслано на вашу пошту</p>
+            <div class="success-modal__link" id="courseLinkContainer" style="display: none;">
+                <p>Або перейдіть за посиланням:</p>
+                <a href="#" id="courseLink" target="_blank" class="btn btn-outline-gold">Перейти до курсу</a>
+            </div>
+            <button class="btn btn-gold" onclick="closeSuccessModal()">Закрити</button>
+        </div>
+    </div>
+
+    <!-- CryptoJS for WayForPay signature -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js" defer></script>
+
+    <!-- Scripts - defer для неблокуючого завантаження -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="payment.js" defer></script>
+</body>
+</html>

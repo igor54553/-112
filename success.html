@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#2d1b0f">
+    <title>Оплата успішна - Навчальний Центр</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .success-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1f1f1f 0%, #2d1b0f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #FFF8DC;
+        }
+        
+        .success-container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(45, 27, 15, 0.8);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 127, 80, 0.3);
+            border: 1px solid rgba(255, 127, 80, 0.2);
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #FF7F50 0%, #FF8C42 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #FFF8DC;
+            box-shadow: 0 8px 30px rgba(255, 127, 80, 0.5), 0 0 20px rgba(255, 140, 66, 0.3);
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .success-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #FFF8DC;
+            background: linear-gradient(135deg, #FF7F50 0%, #FFA07A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .success-message {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: #F5F5DC;
+        }
+        
+        .course-link-container {
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255, 127, 80, 0.1);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 127, 80, 0.3);
+        }
+        
+        .course-link-title {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #FFA07A;
+            font-weight: 600;
+        }
+        
+        .btn-course-link {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #FF7F50 0%, #FF8C42 100%);
+            color: #FFF8DC;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(255, 127, 80, 0.5), 0 0 20px rgba(255, 140, 66, 0.3);
+        }
+        
+        .btn-course-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 127, 80, 0.6), 0 0 30px rgba(255, 140, 66, 0.4);
+        }
+        
+        .btn-home {
+            display: inline-block;
+            padding: 14px 30px;
+            background: transparent;
+            color: #FFA07A;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            border: 2px solid rgba(255, 127, 80, 0.5);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .btn-home:hover {
+            background: rgba(255, 127, 80, 0.1);
+            border-color: #FF7F50;
+        }
+        
+        @media (max-width: 768px) {
+            .success-container {
+                padding: 40px 25px;
+            }
+            
+            .success-title {
+                font-size: 32px;
+            }
+            
+            .success-message {
+                font-size: 16px;
+            }
+            
+            .btn-course-link {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-page">
+        <div class="success-container">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h1 class="success-title">Оплата успішна!</h1>
+            <p class="success-message">
+                Дякуємо за оплату! Ваш доступ до курсу активовано.<br>
+                Посилання на курс також надіслано на вашу електронну пошту.
+            </p>
+            
+            <div class="course-link-container">
+                <p class="course-link-title">Перейти до курсу:</p>
+                <a href="#" id="courseLink" class="btn-course-link" target="_blank">
+                    <i class="fas fa-graduation-cap"></i> Почати навчання
+                </a>
+            </div>
+            
+            <a href="index.html" class="btn-home">
+                <i class="fas fa-home"></i> Повернутися на головну
+            </a>
+        </div>
+    </div>
+    
+    <script src="payment.js"></script>
+    <script>
+        // Функція для автоматичної відправки email після успішної оплати
+        function sendEmailAfterPayment() {
+            // Отримуємо дані з URL параметрів
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderStatus = urlParams.get('orderStatus');
+            const orderReference = urlParams.get('orderReference');
+            
+            // Отримуємо дані з localStorage
+            const paymentData = JSON.parse(localStorage.getItem('paymentData') || '{}');
+            
+            console.log('📋 Дані про оплату:', {
+                orderStatus: orderStatus,
+                orderReference: orderReference,
+                paymentData: paymentData
+            });
+            
+            // Перевіряємо, чи є email та дані про курс
+            if (!paymentData.email || !paymentData.courseType) {
+                console.log('⚠️ Відсутні дані про оплату в localStorage');
+                return;
+            }
+            
+            // Визначаємо посилання на курс
+            let courseLink = '#';
+            
+            if (paymentData.courseType) {
+                // Використовуємо посилання з COURSE_LINKS або збережене посилання
+                if (typeof COURSE_LINKS !== 'undefined' && COURSE_LINKS[paymentData.courseType]) {
+                    courseLink = COURSE_LINKS[paymentData.courseType];
+                } else if (paymentData.courseLink) {
+                    courseLink = paymentData.courseLink;
+                }
+            }
+            
+            // Перевіряємо статус оплати
+            // WayForPay може передавати orderStatus через URL або ми вважаємо оплату успішною, якщо користувач на сторінці success.html
+            const isPaymentSuccessful = orderStatus === 'approved' || 
+                                      orderStatus === 'Approved' || 
+                                      orderStatus === 'accept' ||
+                                      orderStatus === 'Accept' ||
+                                      window.location.pathname.includes('success.html');
+            
+            if (isPaymentSuccessful && paymentData.email) {
+                console.log('✅ Оплата успішна, відправляємо email...', {
+                    email: paymentData.email,
+                    courseName: paymentData.courseName,
+                    courseLink: courseLink
+                });
+                
+                // Перевіряємо, чи email вже був відправлений (щоб не відправляти двічі)
+                const emailSentKey = 'emailSent_' + (orderReference || paymentData.email);
+                const emailAlreadySent = sessionStorage.getItem(emailSentKey);
+                
+                if (!emailAlreadySent && typeof sendEmailViaAppsScript === 'function') {
+                    // Викликаємо функцію відправки email
+                    sendEmailViaAppsScript(
+                        paymentData.email,
+                        paymentData.courseName || 'Курс',
+                        courseLink !== '#' ? courseLink : 'https://example.com/course'
+                    );
+                    
+                    // Позначаємо, що email відправлено
+                    sessionStorage.setItem(emailSentKey, 'true');
+                    
+                    console.log('📧 Email відправлено на:', paymentData.email);
+                } else if (emailAlreadySent) {
+                    console.log('ℹ️ Email вже був відправлений раніше');
+                } else {
+                    console.error('❌ Функція sendEmailViaAppsScript не знайдена!');
+                    console.log('Перевірте, чи завантажено payment.js');
+                    
+                    // Спробуємо ще раз через 1 секунду (на випадок, якщо payment.js ще завантажується)
+                    setTimeout(() => {
+                        if (typeof sendEmailViaAppsScript === 'function') {
+                            sendEmailViaAppsScript(
+                                paymentData.email,
+                                paymentData.courseName || 'Курс',
+                                courseLink !== '#' ? courseLink : 'https://example.com/course'
+                            );
+                            sessionStorage.setItem(emailSentKey, 'true');
+                        }
+                    }, 1000);
+                }
+            } else {
+                console.log('ℹ️ Email не відправлено:', {
+                    orderStatus: orderStatus,
+                    isPaymentSuccessful: isPaymentSuccessful,
+                    hasEmail: !!paymentData.email,
+                    paymentData: paymentData
+                });
+            }
+            
+            // Встановлюємо посилання на кнопку
+            const courseLinkElement = document.getElementById('courseLink');
+            if (courseLinkElement && courseLink !== '#') {
+                courseLinkElement.href = courseLink;
+            } else if (courseLinkElement && courseLink === '#') {
+                // Якщо посилання немає, ховаємо контейнер
+                const container = document.querySelector('.course-link-container');
+                if (container) {
+                    container.style.display = 'none';
+                }
+            }
+            
+            // Очищаємо localStorage після обробки (через 10 секунд, щоб дати час на відправку email)
+            setTimeout(() => {
+                localStorage.removeItem('paymentData');
+                console.log('🗑️ Дані про оплату видалено з localStorage');
+            }, 10000);
+        }
+        
+        // Викликаємо функцію відправки email при завантаженні сторінки
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                setTimeout(sendEmailAfterPayment, 500); // Невелика затримка для завантаження payment.js
+            });
+        } else {
+            setTimeout(sendEmailAfterPayment, 500);
+        }
+        
+        // Також викликаємо при повному завантаженні сторінки (на випадок, якщо payment.js завантажується асинхронно)
+        window.addEventListener('load', () => {
+            setTimeout(sendEmailAfterPayment, 1000);
+        });
+    </script>
+</body>
+</html>
+
+

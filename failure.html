@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#2d1b0f">
+    <title>Помилка оплати - Навчальний Центр</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .failure-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1f1f1f 0%, #2d1b0f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #FFF8DC;
+        }
+        
+        .failure-container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(45, 27, 15, 0.8);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 99, 71, 0.3);
+            border: 1px solid rgba(255, 99, 71, 0.2);
+        }
+        
+        .failure-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #FF6347 0%, #E55A2B 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #FFF8DC;
+            box-shadow: 0 8px 30px rgba(255, 99, 71, 0.5), 0 0 20px rgba(229, 90, 43, 0.3);
+            animation: shake 0.5s ease-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .failure-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #FF6347;
+        }
+        
+        .failure-message {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #F5F5DC;
+        }
+        
+        .failure-reasons {
+            text-align: left;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 99, 71, 0.1);
+            border-radius: 12px;
+            border-left: 4px solid #FF6347;
+        }
+        
+        .failure-reasons h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #FFA07A;
+            font-weight: 600;
+        }
+        
+        .failure-reasons ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .failure-reasons li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #F5F5DC;
+        }
+        
+        .failure-reasons li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #FF6347;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .btn-retry {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #FF6347 0%, #FF8C42 100%);
+            color: #FFF8DC;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(255, 99, 71, 0.5), 0 0 20px rgba(255, 140, 66, 0.3);
+            margin-top: 20px;
+        }
+        
+        .btn-retry:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 99, 71, 0.6), 0 0 30px rgba(255, 140, 66, 0.4);
+        }
+        
+        .btn-home {
+            display: inline-block;
+            padding: 14px 30px;
+            background: transparent;
+            color: #FFA07A;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            border: 2px solid rgba(255, 127, 80, 0.5);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            margin-left: 15px;
+        }
+        
+        .btn-home:hover {
+            background: rgba(255, 127, 80, 0.1);
+            border-color: #FF7F50;
+        }
+        
+        .support-info {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 127, 80, 0.2);
+            font-size: 14px;
+            color: #B0B0B0;
+        }
+        
+        .support-info a {
+            color: #FFA07A;
+            text-decoration: none;
+        }
+        
+        .support-info a:hover {
+            color: #FF7F50;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .failure-container {
+                padding: 40px 25px;
+            }
+            
+            .failure-title {
+                font-size: 32px;
+            }
+            
+            .failure-message {
+                font-size: 16px;
+            }
+            
+            .btn-retry, .btn-home {
+                display: block;
+                width: 100%;
+                margin-left: 0;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="failure-page">
+        <div class="failure-container">
+            <div class="failure-icon">
+                <i class="fas fa-times"></i>
+            </div>
+            <h1 class="failure-title">Оплата не вдалася</h1>
+            <p class="failure-message">
+                На жаль, оплата не була завершена успішно.<br>
+                Будь ласка, спробуйте ще раз або зверніться до підтримки.
+            </p>
+            
+            <div class="failure-reasons">
+                <h3>Можливі причини:</h3>
+                <ul>
+                    <li>Недостатньо коштів на картці</li>
+                    <li>Невірні дані картки</li>
+                    <li>Картка заблокована або застаріла</li>
+                    <li>Технічні проблеми з платіжною системою</li>
+                    <li>Перевищено ліміт операцій</li>
+                </ul>
+            </div>
+            
+            <a href="index.html#courses" class="btn-retry">
+                <i class="fas fa-redo"></i> Спробувати ще раз
+            </a>
+            
+            <a href="index.html" class="btn-home">
+                <i class="fas fa-home"></i> Повернутися на головну
+            </a>
+            
+            <div class="support-info">
+                <p>Потрібна допомога? <a href="mailto:support@example.com">Зв'яжіться з нами</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
